@@ -11,10 +11,17 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     // Quality values used across components (next/image only generates these)
     qualities: [45, 50, 55, 60, 62, 68, 70, 72, 75],
-    // Next.js 16 requires local <Image> query strings to be allow-listed
-    // (prevents cache/optimizer enumeration attacks). `?v=N` here is the
-    // cache-busting suffix on the brand logo files in /public/images.
+    // Next.js 16 restricts local <Image> sources to an explicit allow-list
+    // (prevents cache/optimizer enumeration attacks) — specifying any entry
+    // here switches ALL local images to allow-list-only, so every local path
+    // pattern actually in use must be listed, not just the one with a query
+    // string. The plain entry (no query) covers hero/movie/background
+    // assets; the `?v=2` entry covers the cache-busted brand logo files.
     localPatterns: [
+      {
+        pathname: "/images/**",
+        search: "",
+      },
       {
         pathname: "/images/**",
         search: "?v=2",
